@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env*
+*.csv
+!examples/intervals.csv
+*.log
+*.zip
+*.tar*
+*.mp4
+*.jpg
+*.png
+private/

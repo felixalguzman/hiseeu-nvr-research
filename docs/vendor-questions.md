@@ -1,0 +1,13 @@
+# Draft to Hiseeu technical support
+
+Use the contact in [Hiseeu’s support article](https://www.hiseeu.com/a/help/article/66436). The public [Y-series download page](https://www.hiseeu.com/pages/hd-ip-camera-manual) lists related HD985-P material. The exact PJ revision needs confirmation. This draft has not been sent.
+
+> We have a YNVR-P-8-8MP running NVR-B3610.33.49.C39618T.251017 with HD985-PJ cameras reporting V3.1.1.201 build 2024-08-12 20:19:05. Please confirm current supported firmware for each exact hardware revision, where to find board revision labels, update order, verification hashes, recovery instructions and end-of-support dates.
+>
+> The video source advertises 2592 × 1944, but the main encoder and original playback decode at 2304 × 1296 H.265 15 fps. Which native sensor and encoder combinations are supported? Can main and substream codecs be set independently? How can we set mirror and rotation before timestamp overlay?
+>
+> Please decode status 51464 when enabling intrusion or line crossing on two further channels. Four other channels have produced pedestrian tags. What are the recorder and camera-side VCA limits, target classifications, polygon limits, role requirements and event-push options? Is Alarm Service compatible with Guard Live cloud operation?
+>
+> Please provide the per-port and combined PoE budget, supported cable length at each speed, meaning of PoE and disconnect reason codes, availability of link counters or cable diagnostics, and how to distinguish a video timeout from a disk write failure. Does the firmware support SMART export or a read-only disk self-test? Can searches omit footage that still plays by timestamp?
+>
+> Are the fixes addressed in Uniview CVE-2024-3850 and USRC-202611-01 relevant or backported to this custom branch? Please confirm the secure remote client, minimum supported versions, available encrypted management and media modes, and cloud endpoints needed for restricted outbound access.
