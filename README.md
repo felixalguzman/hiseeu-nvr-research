@@ -16,6 +16,8 @@ Field notes, reproducible checks and an installer guide for **YNVR-P-8-8MP** and
 
 ## Guides
 
+- [Extended Transmission, six-camera packet comparison and follow-up dropout](docs/extended-transmission.md)
+
 - [Field study, evidence quality and failure hypotheses](docs/field-study.md)
 - [Per-port PoE watts, recorder budget and voltage measurement limits](docs/cabling.md#reading-poe-power-on-the-recorder)
 - [Long cables, splices, PoE measurements and fault isolation](docs/cabling.md)
