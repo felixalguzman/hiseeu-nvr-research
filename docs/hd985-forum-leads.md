@@ -81,3 +81,16 @@ Both trials showed the same degree sequence. The first capture included HTTP 200
 **Readback matters.** The singular Media 1 GetVideoSourceConfiguration response included rotation information. The plural GetVideoSourceConfigurations response in an earlier direct test omitted it. Use the singular operation with the active configuration token for future comparisons, then verify actual pixels.
 
 The degree values match the recorder UI and Android client mapping. A simple swapped or missing angle in the sampled recorder requests is unlikely. The camera's interpretation of the rotation command or its underlying orientation state is now the stronger lead. These measurements do not prove a specific firmware defect or rule out other configuration applied earlier.
+
+### Active rotation on two matching cameras
+
+Read-only follow-up, 21 December 2026. Both HD985-PJ units returned firmware V3.1.1.201 build 2024-08-12 20:19:05. On each camera the two Media 1 profiles shared one source configuration. We used its token with the singular `GetVideoSourceConfiguration` and checked the scene on the corresponding recorder stream without HA transforms.
+
+| Scene | Recorder mode | Camera Rotate Mode | Camera Degree |
+| --- | --- | --- | --- |
+| Upright with expected left and right | 0 | ON | 0 |
+| Upright but mirrored | 4 | ON | 90 |
+
+Both returned the same 2304 × 1296 bounds at origin (0, 0). Both advertised ON and OFF, a degree list of 90 and 180, and no independent mirror attribute. The working camera returned zero despite omitting it from the selectable list. Readback does not establish that a direct zero-degree write is supported.
+
+The earlier mode 0 test on the affected unit lacked a singular ONVIF readback. A future supervised test could capture the NVR's mode 0 command, then read that unit's active configuration and check its actual image before restoring the previous setting. If the affected unit also reports ON and zero but stays inverted, the exposed rotation fields alone cannot explain the difference. The working camera needs no changes.
