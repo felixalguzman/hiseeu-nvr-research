@@ -207,3 +207,25 @@ The bundle matched the previously recorded SHA-256. JADX reported two errors on 
 The main and preview streams still showed an upright, horizontally reversed scene with legible text. The recorder stayed in mode 4 and the camera reported ON 90° before and after. The recording index covered the trial. An initial long replay timed out. A shorter replay starting five seconds before the request yielded 300 frames at a nominal 15 fps. Sampling every fifth frame showed no sign of a large motor sweep. This cannot exclude a small movement or an internal calibration. The temporary route was removed and Virtual Host remained disabled.
 
 A [Hikvision owner](https://ipcamtalk.com/threads/ds-2cd2142fwd-swap-picture-left-to-righ.15458/) reported the same single-axis symptom and corrected both axes with Centre. No corresponding PJ-specific fix was verified. [Hiseeu's related HD985-P guidance](https://www.hiseeu.com/a/help/article/66436) covers rotation and a physical reset. No reset was attempted in this trial.
+
+### Centre flip equivalent and the two numbering systems
+
+**The intended two-axis transform is already exposed as recorder mode 3.** A Centre flip reflects both axes, equivalent to a 180° turn from the untransformed source. On the affected camera the [observed mode 3 result](#what-the-actual-recorder-exposes) only swapped the sides relative to mode 0. Mode 4 corrected the vertical axis alone. Selecting either replaces the previous mode. We found no verified additional combined setting.
+
+| Meaning | Guard Live Android bridge index | Recorder ImageRotation |
+| --- | ---: | ---: |
+| Unspecified (NONE) | 0 | No corresponding value established |
+| Normal | 1 | 0 |
+| Vertical flip | 2 | 1 in the Android activity, absent from this channel |
+| Horizontal flip | 3 | 2 in the Android activity, absent from this channel |
+| Both axes | 4 | 3 |
+| Clockwise 90° | 5 | 4 |
+| Counterclockwise 90° | 6 | 5 in the web code, absent from this channel |
+
+This is a semantic comparison. Do not copy the bridge index into a device command. No universal arithmetic conversion is established.
+
+**APK evidence.** Rechecked the [same Guard Live 531 artifacts](guard-live-android.md#evidence-and-confidence). In classes2.dex, ImageConfigEnhanceInfo serializes one rotationMode index. The generated ImageConfigEnhanceRotationMode enum starts with NONE before NORMAL and names index 4 FLIP_VERTICAL_AND_HORIZONTAL. The concrete DeviceOperatorPlugin query and update methods inspected in this DEX immediately return, so that generated contract cannot establish a live request. The Flutter library contains the combined label. The [separate Android activity](#guard-live-android-cross-check) uses device values. In the ARM64 NetDEV SDK the CNetOnvif image enhancement setter delegates to CLapiManager and then CImageLAPI. That path uses one ImageRotation field. It provides no evidence of an additional mirror flag.
+
+**Installed firmware, 21 December 2026.** Direct authenticated identity and network checks confirmed HD985-PJ V3.1.1.201 build 2024-08-12 20:19:05. Both standard and private recorder image capability reads returned 0, 3 and 4. The live recorder's ImageConfig_dd76c02.js maps 3 to HorizontalVertical and 4 to RightRotation90. The camera reported ON 90°. Media 1 offered 90 and 180 with no Mirror attribute. Media 2 returned no Rotate or Mirror option. [Prior capture](#rotation-commands-observed-on-the-camera-link) showed that mode 3 actually sent ON 180. A direct 180° test also failed to produce the intended image. The cause inside the camera remains unresolved.
+
+**Firmware limits.** The camera's upgrade information and status reads returned HTTP 400. The recorder's channel upgrade information read did not yield usable metadata. No matching firmware image was found in the inspected APKs, workspace or public search. [Hiseeu's Y-series catalog](https://www.hiseeu.com/pages/hd-ip-camera-manual) and [image guidance](https://www.hiseeu.com/a/help/article/66436) cover the related HD985-P. The [Uniview image guide, p. 56](https://www.uniview.com/res/202212/06/20221206_1863439_Network%20Camera%20User%20Manual-V3.00_788622_168459_0.pdf#page=56) illustrates the expected operations on related hardware. None establishes PJ firmware compatibility. We examined running behavior and recorder UI code, not a camera firmware binary. No update, image write, reset or motor action was attempted during this check. Virtual Host stayed disabled and the temporary route was removed.
