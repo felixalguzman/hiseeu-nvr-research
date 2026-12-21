@@ -130,3 +130,9 @@ This is static evidence. It does not exclude other firmware interfaces. No live 
 Through temporary Virtual Host, the camera reported HTTP and RTSP via GetNetworkProtocols. The Guard Live SDK2 getter targets the device HTTP root. A read-only `SDK-GetImageEnhanceCfg` request there with empty session ID and channel and subchannel zero returned `wsa:ActionNotSupported` under SOAP 1.1 with either an empty or explicit SOAPAction. A SOAP 1.2 variant also returned an unsupported-action fault. An authenticated ONVIF GetDeviceInformation at the same root succeeded and identified the expected model.
 
 No `ulMirrorMode` value was returned. Its state remains unknown. This check covers the forwarded HTTP service without an SDK2 login session. It cannot rule out another service or a session-specific implementation. Virtual Host was verified off afterward and the recorder image settings matched the baseline.
+
+### SDK2 port selection and login
+
+In Guard Live 531, the SDK2 local login path checks `/Version.html` for a device type and port metadata URL. Its port list distinguishes `APPPort` from `HTTPPort`. The IPC SOAP branch has a fallback of 81. The 6060 fallback belongs to the VMP branch. Neither is a measurement of this camera. The SOAP branch uses its own login (LoginEx or older Login) and a session identifier for the image read. That does not imply a second password.
+
+The recorder listed management port 80 and the camera reported HTTP 80 and RTSP 554. Two attempts to retrieve the version document through Virtual Host timed out. The repeated legacy getter at the forwarded HTTP root returned ActionNotSupported while ONVIF identity reads succeeded. There was no verified path to the camera's separate app port. No SDK2 session was established, port 81 was not tested directly and the mirror value remains unknown. Virtual Host was verified off, the camera online and the recorder image settings unchanged.
