@@ -54,4 +54,15 @@ A [third-party copy of LightAPI V4.00, sections 3.4.7–3.4.8](https://www.scrib
 
 The evidence supports a reproducible mismatch between the requested transformation and the recorded image. Candidate causes include a recorder protocol translation error, camera firmware mapping or retained sensor mounting state. The data cannot distinguish them. The camera-native Media 1 test also produced the wrong result in recorder output. It shared the same recorder viewing path.
 
-The most informative next check is a simultaneous comparison of a direct camera stream and the NVR copy of that same stream, using the same decoder and landmark. Start with the existing mode 4. If both are identical, the recorder is unlikely to be transforming the pixels after receipt, but it may still be sending the camera the wrong configuration. If they differ, check source identity, profile, rotation metadata and the recorder path. Avoid changing another working unit for comparison. Ask the manufacturer to confirm the mapping and reset scope before any new write.
+### Simultaneous camera and recorder comparison
+
+21 December 2026. In mode 4 the reversed scene was present at the camera stream endpoint. The recorder's live channel returned identical decoded images.
+
+| Profile | HEVC resolution | Distinct frames per path | Exact matches |
+| --- | --- | ---: | ---: |
+| Main | 2304 × 1296 | 72 | 72 |
+| Preview | 640 × 360 | 72 | 72 |
+
+We verified the physical camera assignment and used its ONVIF media profiles and stream URIs through temporary Virtual Host port forwarding. For each profile we opened the camera and recorder RTSP feeds concurrently over TCP. PyAV decoded both to YUV420P. We compared SHA-256 digests across all three active pixel planes, excluding stride padding. Each path yielded 72 distinct frames per profile and the two sets matched exactly. The sampled frames reported zero rotation metadata, with identical scene landmarks and readable camera overlays. Virtual Host was verified off afterward and the image settings matched the starting values.
+
+This rules out a second pixel flip in the recorder's sampled live relay. It does not identify who configured the camera. The recorder may still translate an image command incorrectly or reapply settings on connection. The direct feed used the recorder's forwarding feature, not an independent physical network. This test did not cover other modes or compare compressed bitstreams. Ask the manufacturer to confirm the mapping and reset scope before any new write.
