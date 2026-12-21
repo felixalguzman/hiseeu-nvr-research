@@ -160,3 +160,26 @@ Authenticated ONVIF identity reads succeeded on TCP 80 before and after the dire
 | Other native reads | Image/Enhance, Image/Scene/CurrentScene, Image/PrivateCapabilities, Image/Advanced, Image/Scence (recorder spelling) and Image/Status returned HTTP 400. The HTTP root timed out. |
 
 These results apply to the requests tested. HTTP 400 does not establish that all proprietary controls are absent. The [previous direct writes](#direct-on-with-zero-degrees) also show why the angle alone cannot establish the actual image orientation. A [display-only workaround](hd985-orientation.md) would leave the original recording unchanged.
+
+### Paired native comparison over PoE
+
+21 December 2026. We read two HD985-PJ units through temporary single-host routes via the recorder, one at a time. The affected unit was upright with left and right reversed. The reference unit had previously recovered its correct orientation. We compared parsed configuration responses in memory, including XML attributes, then decoded one frame from each camera's own main and preview RTSP URLs. No configuration files, IDs, addresses, credentials or frames are published.
+
+| Observation | Affected | Reference |
+| --- | --- | --- |
+| Firmware | V3.1.1.201 build 2024-08-12 20:19:05 | Same |
+| NVR ImageRotation | 4 | 0 |
+| Direct Media 1 singular source read, repeated | ON 90°, no Mirror attribute | ON 0°, no Mirror attribute |
+| Direct main and preview | Both upright, mirrored scene, readable text | Both upright, correct sides, readable text |
+| Main bitrate limit | 2560 kbps | 1280 kbps |
+| Preview bitrate limit | 500 kbps | 500 kbps |
+| Main and preview dimensions | 2304 × 1296 and 640 × 360 | Same |
+| Profile frame rate limits | 15 fps each | Same |
+| Media 1 profile codec labels | H.264 for both | Same |
+| Media 2 profile labels and actual decoded codecs | H.265 for both | Same |
+
+**What explains the picture?** The camera already emits the reversed scene on both streams. That rules out a reflection introduced solely by a downstream viewer. The [mode tests](#mode-0-command-versus-readback) explain the current appearance. From its inverted baseline, mode 4 corrected the vertical axis alone. When the affected camera previously reported ON 0°, its scene was upside down while the reference was upright at the same reported angle. Copying the reference angle therefore cannot be expected to work. The [recorded transition](orientation-sources.md) leaves the original trigger unresolved. A different internal orientation state is plausible. No exposed setting identifies that state. The main bitrate difference is a poor explanation for the same reversal on equal-bitrate previews.
+
+**Matched fields.** Imaging settings and options, video source modes, both Media versions' plural source configurations and source options, Device IO source settings and options, PTZ nodes, presets, configurations and options, encoder options, OSD options, and returned analytics rules and modules matched. The plural source reads missed the angle difference seen in the singular request. Native LAPI Image/Capabilities matched. The NVR enhancement values other than rotation matched. Hardware IDs differed, but after normalizing and removing each unit's MAC address the remaining strings matched. This gives no evidence of a different hardware revision. Other differences included the displayed name, device identifiers, addresses, multicast destinations and sample times.
+
+**Limits.** This was a comparison of readable settings. Neither unit returned PTZ status or compatible PTZ configurations, Plus service capabilities, system URIs, Media 2 standalone encoder configurations, or audio output and decoder configurations for the requests tried. Both returned HTTP 400 for the six native image reads listed above. The internal sensor or installation settings and legacy mirror field remain unknown. No reboot, PTZ movement, reset, or camera write was requested. Virtual Host remained off. Both temporary routes were verified absent afterward and both recording indexes covered the five-minute check window.
