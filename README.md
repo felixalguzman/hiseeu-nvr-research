@@ -16,6 +16,8 @@ Field notes, reproducible checks and an installer guide for **YNVR-P-8-8MP** and
 
 ## Guides
 
+- [Guard Live Android analysis, recorder checks and proposed HA entities](docs/guard-live-android.md)
+
 - [Extended Transmission, six-camera packet comparison and follow-up dropout](docs/extended-transmission.md)
 
 - [Field study, evidence quality and failure hypotheses](docs/field-study.md)
