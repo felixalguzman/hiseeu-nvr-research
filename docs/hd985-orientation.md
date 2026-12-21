@@ -35,7 +35,9 @@ The following results come from a second unit on firmware V3.1.1.201, build 2024
 
 This isolates the reversal upstream of both viewing clients. The evidence does not distinguish a sensor setting from the recorder's processing. The operator confirmed the left/right reversal. Check a physical reference before declaring any future change successful. The first unit's ONVIF 180° result is a warning, not a test of this second unit.
 
-## Next test, subject to permission
+## Follow-up test protocol and outcome
+
+The [subsequent supervised test and archive review](orientation-sources.md#two-observed-transitions-on-the-same-installation) found that the 180° request did not correct the scene. The following protocol is retained for context. The test coincided with a recording gap.
 
 1. Capture the NVR enhancement values and source configuration privately. Confirm continuous recording, an available restoration path, and a known landmark. Leave the PTZ position unchanged.
 2. On this unit alone try Media 1 Rotate ON at 180° once, keeping the rest of the source configuration unchanged. Recheck both vendor mode and ONVIF settings along with both raw streams. The degree list does not guarantee persistence or even a visible change. Avoid rebooting automatically.
