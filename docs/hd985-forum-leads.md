@@ -142,3 +142,21 @@ The recorder listed management port 80 and the camera reported HTTP 80 and RTSP 
 A later test resolved the routing question for one camera. The recorder UI exposed a Virtual Host toggle, global HTTP/RTSP redirect ports and router UPnP settings. We found no per-camera target port selector. A temporary workstation route for the single camera address via the recorder reached the expected HD985-PJ while Virtual Host and UPnP were off. This observation is specific to this recorder and network.
 
 Authenticated ONVIF identity reads succeeded on TCP 80 before and after the direct test. TCP 81 returned connection refused twice. The direct version request timed out and the SDK2 image getter on 80 returned ActionNotSupported. No SDK2 session was established and ulMirrorMode remains unknown. The refusal does not identify which device rejected the connection. The temporary route was removed and its absence verified. The camera remained online with its previous image settings.
+
+### Native image controls over the PoE network
+
+21 December 2026 · HD985-PJ · Read-only checks through a temporary single-camera route. ONVIF device identity matched the expected model. Virtual Host stayed off. No camera movement, configuration write or reboot was requested. The temporary route was removed and the recorder's image settings matched the baseline.
+
+**Result.** No verified independent horizontal image control surfaced. Two PTZ flags have misleading names for this purpose. [ONVIF PTZ §5.9](https://www.onvif.org/specs/srv/ptz/ONVIF-PTZ-Service-Spec.pdf#page=34) defines EFlip and Reverse in terms of pan and tilt control directions. Neither establishes a way to reflect the recorded scene while leaving the timestamp readable.
+
+| Direct camera read | Observation |
+| --- | --- |
+| PTZ service capabilities, configuration and options | EFlip and Reverse both reported true. The current configuration and options omitted both parameters. No active value can be inferred. |
+| ONVIF Plus | GetServices listed privacy masking, tracking, codecs and PTZ area features. The separate GetServiceCapabilities request returned an unsupported-action fault. |
+| Media 1 | Singular source configuration reported ON at 90°. Options offered OFF and ON with 90 and 180 degrees. No Mirror attribute appeared. Source modes described encoding, size and frame rate. |
+| Media 2 and Device IO | Source configuration options returned bounds and source tokens without independent mirror controls. |
+| Imaging | GetOptions and GetImagingSettings returned no image reflection or rotation field. |
+| Native LAPI | The camera's own channel 1 Image/Capabilities returned HTTP 200 and response code 0. It reported IsSupportCfg=1 and SupportCorrectCfg=0, plus lamp capabilities. Neither flag defines a mirror operation. |
+| Other native reads | Image/Enhance, Image/Scene/CurrentScene, Image/PrivateCapabilities, Image/Advanced, Image/Scence (recorder spelling) and Image/Status returned HTTP 400. The HTTP root timed out. |
+
+These results apply to the requests tested. HTTP 400 does not establish that all proprietary controls are absent. The [previous direct writes](#direct-on-with-zero-degrees) also show why the angle alone cannot establish the actual image orientation. A [display-only workaround](hd985-orientation.md) would leave the original recording unchanged.
