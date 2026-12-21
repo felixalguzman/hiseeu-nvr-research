@@ -18,6 +18,8 @@ The HA registry identifies **YNVR-P-8-8MP**, build `NVR-B3610.33.49.C39618T.2510
 
 A one-minute transition between 1 going offline and 2 coming online suggested a cable move. We initially assumed B was disconnected. Reviewing images from every active channel revealed it on 5. The original dashboard and HA detector choices still followed the previous numbering. Historical playback spans could cross a physical reassignment. Keep a dated map.
 
+**Follow-up.** We found another setting tied to the old channel. Both HA stream entities for slot 1 retained camera A’s mirror correction after the move to slot 2. See the [orientation tests and camera reset limitations](viewing.md#hd985-pj-orientation-tests).
+
 ## How to reconcile the labels
 
 1. For each cable record the printed port, physical location, last four characters of the camera MAC or serial, recorder channel, overlay, HA entity, HomeKit accessory, detector source and intended zone. Keep that inventory private. Use a helper walking through each scene with a numbered card.

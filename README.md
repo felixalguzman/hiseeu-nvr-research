@@ -12,6 +12,7 @@ Field notes, reproducible checks and an installer guide for **YNVR-P-8-8MP** and
 | A camera advertised a 5MP mode and overlaid “5MP” while recordings decoded at 2304 × 1296. | Inspect an original export and request an encoder compatibility matrix from the vendor. |
 | The preview sometimes worked through main-stream failures. Reducing the bitrate did not produce a stable repair. | Test a short known-good cable on the same port, then another port. Test PoE under load. |
 | A field detector stayed on for hours. The recorder's pedestrian tags matched three verified crossings and skipped a suspected lamp false alarm. | Measure typed events against a controlled walk test. Check what the detector sees after a port change. |
+| The HD985-PJ accepted a 180° request but the recording was still upside down. A separate Home Assistant mirror correction stayed on the old channel. | [Compare recorded frames with both HA stream preferences](docs/viewing.md#hd985-pj-orientation-tests). [ONVIF reset support remains unverified](docs/viewing.md#can-onvif-reset-just-the-camera). |
 
 ## Guides
 

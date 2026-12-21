@@ -6,6 +6,8 @@ Use the contact in [Hiseeu’s support article](https://www.hiseeu.com/a/help/ar
 >
 > The video source advertises 2592 × 1944, but the main encoder and original playback decode at 2304 × 1296 H.265 15 fps. Which native sensor and encoder combinations are supported? Can main and substream codecs be set independently? How can we set mirror and rotation before timestamp overlay?
 >
+> The camera acknowledged an ONVIF 180° rotation but the recording remained upside down. Which setting combines both flips before the overlay? Does this build implement camera-only ONVIF `SetSystemFactoryDefault`? Which image, network and account settings survive a soft reset? How should we back up and reconnect the camera when `GetServices` and `GetServiceCapabilities` disagree about `SystemBackup`?
+>
 > Please decode status 51464 when enabling intrusion or line crossing on two further channels. Four other channels have produced pedestrian tags. What are the recorder and camera-side VCA limits, target classifications, polygon limits, role requirements and event-push options? Is Alarm Service compatible with Guard Live cloud operation?
 >
 > Please provide the per-port and combined PoE budget, supported cable length at each speed, meaning of PoE and disconnect reason codes, availability of link counters or cable diagnostics, and how to distinguish a video timeout from a disk write failure. Does the firmware support SMART export or a read-only disk self-test? Can searches omit footage that still plays by timestamp?
