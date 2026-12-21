@@ -124,3 +124,9 @@ Static inspection of the same Guard Live 531 base and ARM64 split found a horizo
 - The bundled SDK2 SOAP serializer does contain `ulMirrorMode` in the image enhancement structure. The inspected `SOAP_SetVideoEffect` wrapper zeroes that field and copies four other values. The Android image enhancement setter calls the SDK3 device configuration path. We found no evidence that the app independently sets the SOAP mirror field for this recorder or that the camera accepts it alongside rotation.
 
 This is static evidence. It does not exclude other firmware interfaces. No live command was sent in this check.
+
+### Legacy SOAP read on the HD985-PJ
+
+Through temporary Virtual Host, the camera reported HTTP and RTSP via GetNetworkProtocols. The Guard Live SDK2 getter targets the device HTTP root. A read-only `SDK-GetImageEnhanceCfg` request there with empty session ID and channel and subchannel zero returned `wsa:ActionNotSupported` under SOAP 1.1 with either an empty or explicit SOAPAction. A SOAP 1.2 variant also returned an unsupported-action fault. An authenticated ONVIF GetDeviceInformation at the same root succeeded and identified the expected model.
+
+No `ulMirrorMode` value was returned. Its state remains unknown. This check covers the forwarded HTTP service without an SDK2 login session. It cannot rule out another service or a session-specific implementation. Virtual Host was verified off afterward and the recorder image settings matched the baseline.
