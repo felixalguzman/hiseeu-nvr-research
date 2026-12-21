@@ -17,6 +17,7 @@ Field notes, reproducible checks and an installer guide for **YNVR-P-8-8MP** and
 ## Guides
 
 - [Field study, evidence quality and failure hypotheses](docs/field-study.md)
+- [Per-port PoE watts, recorder budget and voltage measurement limits](docs/cabling.md#reading-poe-power-on-the-recorder)
 - [Long cables, splices, PoE measurements and fault isolation](docs/cabling.md)
 - [Guía y hoja de pruebas para el instalador en español](docs/instalador.md)
 - [5MP, video quality, frame rate, retention, clock and disk health](docs/configuration.md)

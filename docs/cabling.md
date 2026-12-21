@@ -1,5 +1,20 @@
 # Installer worksheet and long-cable decision
 
+## Reading PoE power on the recorder
+
+On the YNVR-P-8-8MP, open **Configuración → Mantenimiento → Red → Estado puerto de red**. The web client refreshes roughly every five seconds. Read the printed socket numbers. The top row shows even ports and the lower row shows odd ports.
+
+In one daytime sample the six cameras drew **9.81 W** from a **75 W** budget, leaving **65.19 W**. Port 8 drew **1.72 W**, comparable to the other cameras despite intermittent video loss. This sample shows spare recorder capacity at that moment. It cannot exclude a brief power interruption or cable loss.
+
+| Source | Meaning |
+|---|---|
+| Channel detail, `PoEStatus` | Raw status code. A value of 1 was observed even during recording gaps. |
+| Authenticated web command 187, `u32TotalPower` and `u32IdlePower` | Budget and remaining power in mW. Subtract remaining from budget to get total draw. |
+| `astNnetPortList` entries | Add one to `u32PortIndex` for the socket number. Divide `u32PowerValue` by 1,000 for W. Check `bHasPower` before interpreting a zero. |
+
+The [HA integration](https://github.com/felixalguzman/ha-hiseeu-nvr#poe-power-14) samples this read-only status every 20 seconds. Compare port power with recording bitrate, playback gaps and camera availability. The response exposed no voltage or current measurements. To measure voltage drop, compare the source and camera ends under the same load with a suitable inline PoE tester. Test again with night lighting active. A steady wattage graph cannot rule out shorter dips or Ethernet errors.
+
+
 ## What changes when the cable is longer?
 
 The kit length is a packaging choice. A longer compliant run can work. For standard copper Ethernet use **100 m (328 ft) total channel**, normally up to 90 m (295 ft) of permanent cable plus up to 10 m (33 ft) of patch cords. Count service loops, cords and any connected segments. Long stranded patch cords, small conductors, hot roof spaces and cable bundles reduce headroom. Measure actual length. A compliant 65 m link can outperform a poorly joined 15 m link. No reliable length measurement exists yet for the tested site. [Fluke cabling limits](https://www.flukenetworks.com/blog/cabling-chronicles/top-10-cable-testing-mistakes) · [PoE installation guide](https://www.flukenetworks.com/edocs/poe-installation-guide)
