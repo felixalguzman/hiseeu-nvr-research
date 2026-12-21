@@ -114,3 +114,13 @@ The reported angle can disagree with the visible result. Check live frames after
 From the same mode 4 baseline, the camera acknowledged one direct ONVIF Media 1 write with Rotate ON and Degree 270, outside its advertised list. Both streams flipped vertically with left and right unchanged and readable timestamps, matching the direct 0° result. The camera reported ON at 90° both immediately afterward and after sampling the video. The recorder still showed mode 4. An acknowledgement alone cannot establish support for 270°.
 
 Cycling recorder mode 0 back to 4 restored the original upright, mirrored view on both streams. Virtual Host was disabled afterward.
+
+### Independent horizontal mirror check
+
+Static inspection of the same Guard Live 531 base and ARM64 split found a horizontal flip choice. We could not verify a separate switch that stacks with an active rotation on the HD985-PJ.
+
+- Flutter contains `mirrorLR`, `mirrorUL`, `supportMirror` and two mirror icons. The Android device operator bridge carries a single `rotationMode` in `ImageConfigEnhanceInfo`. Horizontal, vertical and combined flips are alternatives in `ImageConfigEnhanceRotationMode`. The capability message lists supported rotation modes.
+- In `libNetDEVSDK.so`, the native LAPI image enhancement setter builds seven numeric JSON fields. Only `ImageRotation` addresses orientation. The others are brightness, contrast, saturation, sharpness and two noise reduction levels. The tested recorder advertised modes 0, 3 and 4, excluding horizontal mode 2.
+- The bundled SDK2 SOAP serializer does contain `ulMirrorMode` in the image enhancement structure. The inspected `SOAP_SetVideoEffect` wrapper zeroes that field and copies four other values. The Android image enhancement setter calls the SDK3 device configuration path. We found no evidence that the app independently sets the SOAP mirror field for this recorder or that the camera accepts it alongside rotation.
+
+This is static evidence. It does not exclude other firmware interfaces. No live command was sent in this check.
