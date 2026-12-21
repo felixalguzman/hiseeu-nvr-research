@@ -199,3 +199,11 @@ These results apply to the requests tested. HTTP 400 does not establish that all
 The bundle matched the previously recorded SHA-256. JADX reported two errors on the selected activity, so conclusions are limited to readable paths and the inspected native code. The temporary camera-only route was removed. Virtual Host stayed disabled and the recorder image settings matched the baseline.
 
 [Hiseeu's HD985-P article](https://www.hiseeu.com/a/help/article/66436) suggests the clockwise 90° option already tested. The model suffix differs. Searches of IP Cam Talk, Reddit, Home Assistant Community and 4PDA yielded no reproducible HD985-PJ mounting or calibration fix. [An IP Cam Talk thread about Amcrest](https://ipcamtalk.com/threads/how-to-disable-a-ptz-tour-on-startup-on-amcrest-camera.36992/) discusses startup movement on other hardware and does not establish a mirror remedy. For a persistent reflection alone, leave motor calibration alone pending model-specific evidence.
+
+### Direct PTZ rectification trial
+
+21 December 2026. After confirming the affected camera's model and matching its network identity to the recorder entry, we attempted the Guard Live standalone channel 0 PTZ rectification command once through a temporary direct route. The request timed out after 10 seconds without a response. We did not repeat it. Execution remains unconfirmed.
+
+The main and preview streams still showed an upright, horizontally reversed scene with legible text. The recorder stayed in mode 4 and the camera reported ON 90° before and after. The recording index covered the trial. An initial long replay timed out. A shorter replay starting five seconds before the request yielded 300 frames at a nominal 15 fps. Sampling every fifth frame showed no sign of a large motor sweep. This cannot exclude a small movement or an internal calibration. The temporary route was removed and Virtual Host remained disabled.
+
+A [Hikvision owner](https://ipcamtalk.com/threads/ds-2cd2142fwd-swap-picture-left-to-righ.15458/) reported the same single-axis symptom and corrected both axes with Centre. No corresponding PJ-specific fix was verified. [Hiseeu's related HD985-P guidance](https://www.hiseeu.com/a/help/article/66436) covers rotation and a physical reset. No reset was attempted in this trial.
