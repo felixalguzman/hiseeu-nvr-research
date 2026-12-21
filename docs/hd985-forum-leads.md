@@ -93,4 +93,10 @@ Read-only follow-up, 21 December 2026. Both HD985-PJ units returned firmware V3.
 
 Both returned the same 2304 × 1296 bounds at origin (0, 0). Both advertised ON and OFF, a degree list of 90 and 180, and no independent mirror attribute. The working camera returned zero despite omitting it from the selectable list. Readback does not establish that a direct zero-degree write is supported.
 
-The earlier mode 0 test on the affected unit lacked a singular ONVIF readback. A future supervised test could capture the NVR's mode 0 command, then read that unit's active configuration and check its actual image before restoring the previous setting. If the affected unit also reports ON and zero but stays inverted, the exposed rotation fields alone cannot explain the difference. The working camera needs no changes.
+### Mode 0 command versus readback
+
+A subsequent supervised trial on the affected unit captured the recorder's ONVIF Media 1 write for mode 0. It sent Rotate Mode OFF, with no Degree or Mirror field. The camera responded to the write. Two direct GetVideoSourceConfiguration queries using its active token, one before and one after sampling a live frame, returned Rotate Mode ON with Degree 0. The view was upside down. The working reference had previously reported the same ON and 0 with an upright image.
+
+The wire command and the reported state differ. Both could describe zero rotation, so this discrepancy alone does not prove a faulty implementation. The exposed rotation fields do not distinguish the two units' baseline orientations. The reference camera was not changed. No explicit ON plus 0 write was attempted.
+
+The recorder restored mode 4 using ON with Degree 90. Both live streams were upright but still mirrored afterward. The image settings matched the pre-test values. Virtual Host and capture were stopped, and the recording index covered the trial.
