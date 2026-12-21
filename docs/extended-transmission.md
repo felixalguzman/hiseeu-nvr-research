@@ -33,3 +33,7 @@ A separate three-minute trial at one power query per second showed 1.611 W durin
 Port-specific names, detection rules, ONVIF profiles, history and HomeKit assignments may diverge. Confirm the physical camera, keep archived footage under its historical slot and verify new events by walking into view. In this installation two native rules initially returned 51464. They read back enabled after clearing rules from the vacant port and retrying. This observation does not establish a firmware capacity limit. A view also became upright with the expected left/right orientation after a move. No causal relationship with the port was established.
 
 The [HA integration](https://github.com/felixalguzman/ha-hiseeu-nvr) runs read-only diagnostics separately from the port setting. Its regular checks do not collect network packets.
+
+## What the mobile app could confirm
+
+[Hiseeu lists Guard Live for this recorder family](https://www.hiseeu.com/products/hiseeu-4k-poe-network-video-recorder-nvr-ynvr-p-8). The [Google Play listing](https://play.google.com/store/apps/details?id=com.guardlive.mobile.phone) identifies the Android package as `com.guardlive.mobile.phone`. No Android binary was examined here. A comparison of documented controls and app settings with recorder readback could identify differences in PTZ and extended-mode options. Android behavior cannot establish which commands an iOS build sent. A setting name alone cannot establish negotiated Ethernet speed. That requires physical-layer telemetry or a suitable link tester.
