@@ -1,0 +1,57 @@
+# HD985-PJ orientation follow-up
+
+21 December 2026 · Public sources, [earlier camera tests](hd985-orientation.md), read-only recorder queries and static Android analysis. No camera changes were made for this review.
+
+**Finding.** Guard Live and the recorder agree about the meaning of the settings. The affected camera produces a different transform. [See the observed modes](#what-the-actual-recorder-exposes) and [Android evidence](#guard-live-android-cross-check). The reset scope is unresolved.
+
+## What to look for on the recorder
+
+1. **A combined flip.** The [Uniview recorder manual, Image Enhancement, p. 32](https://www.uniview.com/res/201803/27/20180327_1640545_Network%20Video%20Recorders%20User%20Manual-V1.11_804167_168459_0.pdf#page=40) distinguishes a 180° transformation that reverses both axes from single-axis flips and corridor display. This is a comparison across product families. The tested Hiseeu channel exposed only 0, 3 and 4. The [Hiseeu 90° suggestion](https://www.hiseeu.com/a/help/article/66436) identifies HD985-P, without the PJ suffix.
+2. **A per-camera image default.** A [second Uniview manual, Image Configuration, p. 24](https://www.uniview.com/res/201911/07/20191107_1737761_Network%20Video%20Recorders%20User%20Manual_804167_168459_0.pdf#page=32) describes a Default button in Camera → Image for cameras on its private protocol. Check whether the actual recorder's local console exposes an equivalent for the selected channel, and determine which settings it touches before considering a test. It may only restore image sliders and return to mode 0. The document does not establish that the PJ supports this function or that it repairs orientation. Avoid any command that resets a camera, the recorder or every channel.
+3. **Alternate language for the same transform.** Two first-person IP Cam Talk reports for Hikvision [DS-2CD2142FWD](https://ipcamtalk.com/threads/ds-2cd2142fwd-swap-picture-left-to-righ.15458/) and [DS-2DE3304W-DE](https://ipcamtalk.com/threads/ds-2de3304w-de-flip-image.25664/) describe a mirror option called Center or Centre. One owner confirmed that single-axis correction left the image upside down and Center corrected both axes. This is useful terminology to ask support about. The reports establish no Hiseeu menu, numerical mode or firmware compatibility.
+
+## Findings and limits
+
+English, Spanish, Portuguese, German, Russian and Chinese searches for Hiseeu, Guard Live, HD985-PJ, HD985-P, V3.1.1.201 and nearby terms did not yield a verified PJ-specific firmware download or reproducible owner fix. Results for wireless or cellular Hiseeu cameras, unrelated PTZ firmware and alternative app families were excluded. Absence from search cannot rule out private vendor builds.
+
+For support, provide the exact suffix and build from the [direct test](hd985-orientation.md), plus the archived transition described in [the field notes](orientation-sources.md). Ask whether this firmware provides a persistent combined flip before camera overlays, whether a per-channel image restore also resets the sensor mounting orientation, and whether the recorder overwrites that value during startup. Request hardware-specific release notes and rollback instructions before any firmware change.
+
+## What the actual recorder exposes
+
+Read-only check on YNVR-P-8-8MP, NVR-B3610.33.49.C39618T.251017, with six HD985-PJ units. The recorder served `/page/config/ImageConfig.html`, `ImageConfig_dd76c02.js`, `static_88a1c76.js` and the English and Chinese resource files. The web client's MirrorModeMap associates numeric values with translation keys. Its renderer filters these against the channel's advertised list. The English labels and the observed scene transforms disagree.
+
+| Value | English label | Observed relative to the mode 0 image |
+| --- | --- | --- |
+| 0 | Normal | Baseline, inverted on the affected unit |
+| 3 | 180° | Left and right swapped, still upside down |
+| 4 | 90° CW | Vertical reflection, upright and mirrored |
+| 5 | 90° CCW | Listed in the client but absent from this camera's capability list |
+
+The Chinese string for mode 3 also describes a two-axis flip. The [related V3.02 NVR manual, Image Enhancement](https://www.uniview.com/res/202312/01/20231201_1894040_UNV-Network%20Video%20Recorders%20User%20Manual-V3.02-EN_804167_168459_0.pdf#page=46) describes the expected difference between a 180° transform and corridor mode. This is evidence of a mismatch somewhere between the labels, recorder translation and camera behavior. It cannot assign the defect to one component. The other cameras advertised the same values. Their mode 3 and 4 behavior was not tested in this check.
+
+### Image panel Default command with uncertain scope
+
+All six channels returned `ProtocolType=2`, `IsSupportDefaultValue=1` and `Enhance.ImageRotationModeList=[0,3,4]` from `Image/PrivateCapabilities`. Those first two fields satisfy the web client's visibility condition for the Default button. The click handler selects one channel, invokes `Image/ImageParamReset` with type 0 and polls image status. This differs from selecting Normal in the enhancement panel and from the system factory reset. No reset was performed.
+
+The command's exact effects on this combination remain unverified. Before any separately approved trial, save the channel's enhancement, exposure, white balance, defog, lamp, scene, current position and preset inventory. These image groups were readable during the review. Be prepared to restore the previous working view. A reset may affect night vision and other settings and could simply return the same inverted baseline. Check main, preview and a new recording against physical landmarks after the camera settles. Do not assume every internal setting is available to back up.
+
+A same-port power cycle with mode 0 and a move to another extended-transmission port both left the second unit inverted. Restoring mode 4 brought back an upright mirrored scene. Changing the port is not a reliable correction.
+
+## Guard Live Android cross-check
+
+Rechecked the [same 5.2612.11 bundle, version code 531](guard-live-android.md#evidence-and-confidence). The bundle, base APK and ARM64 split matched the previously recorded SHA-256 values. Static analysis only. No APK was installed. JADX reported 110 errors across the base on this pass. The following observations apply to the readable Android path and do not establish which implementation an individual phone selects.
+
+- In `uniview.view.activity.RealPlayActivity`, image controls check membership in the advertised list. Both icon and text actions assign the same values in portrait and landscape. The mapping is 0 normal, 1 vertical flip, 2 horizontal flip, 3 rotation by 180°, 4 clockwise quarter-turn, 5 counterclockwise quarter-turn. The exposed 0, 3 and 4 are therefore a subset. There is no evidence here that stacking 1 and 2 is supported.
+- The activity hands the enhancement object to `uniview.operation.util.ImageConfigUtil.setImageConfigInfoEx`. One branch updates the selected channel's `Image/Enhance` resource. The other uses the SDK's device image enhancement setter. This is a device configuration path. An app-only preview rotation would not explain the same reversal in archive playback.
+- The Flutter library contains enhancement rotation, combined flip and inverted-mount labels, plus an image reset route. The ARM64 SDK contains the same image parameter reset route as the recorder. Strings alone cannot establish the Flutter value mapping or which request runs. These findings do not describe the iOS binary.
+- In the readable Android activity, a confirmed image reset builds an enhancement update with rotation 0 and several sliders at 128. The recorder web page instead issues a separate reset command. These controls should not be assumed interchangeable.
+
+### Why a reset is on hold
+
+A [third-party copy of LightAPI V4.00, sections 3.4.7–3.4.8](https://www.scribd.com/document/944249410/LightAPI-InterFace-v4-00-EN-docx) agrees on the rotation numbering. Its reset structure distinguishes type 0 (video) and type 1 (image), while the tested recorder's Image page uses type 0. The guide describes an IPC interface and may differ from this recorder's channel implementation. Treat neither reset type as verified for this build. Do not substitute the other number or use a factory reset as a diagnostic shortcut.
+
+### Narrowing the cause
+
+The evidence supports a reproducible mismatch between the requested transformation and the recorded image. Candidate causes include a recorder protocol translation error, camera firmware mapping or retained sensor mounting state. The data cannot distinguish them. The camera-native Media 1 test also produced the wrong result in recorder output. It shared the same recorder viewing path.
+
+The most informative next check is a simultaneous comparison of a direct camera stream and the NVR copy of that same stream, using the same decoder and landmark. Start with the existing mode 4. If both are identical, the recorder is unlikely to be transforming the pixels after receipt, but it may still be sending the camera the wrong configuration. If they differ, check source identity, profile, rotation metadata and the recorder path. Avoid changing another working unit for comparison. Ask the manufacturer to confirm the mapping and reset scope before any new write.

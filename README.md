@@ -25,6 +25,7 @@ Field notes, reproducible checks and an installer guide for **YNVR-P-8-8MP** and
 - [Long cables, splices, PoE measurements and fault isolation](docs/cabling.md)
 - [Guía y hoja de pruebas para el instalador en español](docs/instalador.md)
 - [5MP, video quality, frame rate, retention, clock and disk health](docs/configuration.md)
+- [HD985-PJ orientation mismatch, forum reports and Guard Live button mapping](docs/hd985-forum-leads.md)
 - [HD985-PJ direct camera queries, rotation evidence and display fallback](docs/hd985-orientation.md)
 - [Mirror and rotation, mobile apps, remote access, streaming and Apple Home](docs/viewing.md)
 - [People, vehicles, false positives, zones, HA alerts and improvements](docs/analytics.md)
