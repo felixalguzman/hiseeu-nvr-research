@@ -66,3 +66,18 @@ The evidence supports a reproducible mismatch between the requested transformati
 We verified the physical camera assignment and used its ONVIF media profiles and stream URIs through temporary Virtual Host port forwarding. For each profile we opened the camera and recorder RTSP feeds concurrently over TCP. PyAV decoded both to YUV420P. We compared SHA-256 digests across all three active pixel planes, excluding stride padding. Each path yielded 72 distinct frames per profile and the two sets matched exactly. The sampled frames reported zero rotation metadata, with identical scene landmarks and readable camera overlays. Virtual Host was verified off afterward and the image settings matched the starting values.
 
 This rules out a second pixel flip in the recorder's sampled live relay. It does not identify who configured the camera. The recorder may still translate an image command incorrectly or reapply settings on connection. The direct feed used the recorder's forwarding feature, not an independent physical network. This test did not cover other modes or compare compressed bitstreams. Ask the manufacturer to confirm the mapping and reset scope before any new write.
+
+### Rotation commands observed on the camera link
+
+21 December 2026. Two short captures on the internal PoE interface were filtered to the affected camera and its HTTP control port. Virtual Host was off. Each trial changed the selected channel from mode 4 to 3 and back to 4. The recorder used ONVIF Media 1 on the camera link. No raw captures, authentication data or video are included here.
+
+| NVR selection | Outgoing SetVideoSourceConfiguration | Observed main stream |
+| --- | --- | --- |
+| 3, labeled 180° | Rotate ON, Degree 180 | Upside down, sides corrected |
+| 4, labeled 90° CW | Rotate ON, Degree 90 | Upright, left and right reversed |
+
+Both trials showed the same degree sequence. The first capture included HTTP 200 responses and a camera readback of 180 before restoration. In the second capture, the camera initially reported 90. Both decoded writes in that capture had Mode and Degree under Rotate with no Mirror attribute or separate flip element. The recorder also issued two SetSynchronizationPoint requests between changes. The original enhancement settings and both live streams were verified after restoration. The recording index covered both trials.
+
+**Readback matters.** The singular Media 1 GetVideoSourceConfiguration response included rotation information. The plural GetVideoSourceConfigurations response in an earlier direct test omitted it. Use the singular operation with the active configuration token for future comparisons, then verify actual pixels.
+
+The degree values match the recorder UI and Android client mapping. A simple swapped or missing angle in the sampled recorder requests is unlikely. The camera's interpretation of the rotation command or its underlying orientation state is now the stronger lead. These measurements do not prove a specific firmware defect or rule out other configuration applied earlier.
