@@ -97,6 +97,14 @@ Both returned the same 2304 × 1296 bounds at origin (0, 0). Both advertised ON 
 
 A subsequent supervised trial on the affected unit captured the recorder's ONVIF Media 1 write for mode 0. It sent Rotate Mode OFF, with no Degree or Mirror field. The camera responded to the write. Two direct GetVideoSourceConfiguration queries using its active token, one before and one after sampling a live frame, returned Rotate Mode ON with Degree 0. The view was upside down. The working reference had previously reported the same ON and 0 with an upright image.
 
-The wire command and the reported state differ. Both could describe zero rotation, so this discrepancy alone does not prove a faulty implementation. The exposed rotation fields do not distinguish the two units' baseline orientations. The reference camera was not changed. No explicit ON plus 0 write was attempted.
+The wire command and the reported state differ. Both could describe zero rotation, so this discrepancy alone does not prove a faulty implementation. The exposed rotation fields do not distinguish the two units' baseline orientations. The reference camera was not changed. That trial did not include an explicit ON plus 0 write.
 
 The recorder restored mode 4 using ON with Degree 90. Both live streams were upright but still mirrored afterward. The image settings matched the pre-test values. Virtual Host and capture were stopped, and the recording index covered the trial.
+
+### Direct ON with zero degrees
+
+Starting from recorder mode 4 and camera readback ON at 90°, we sent one direct Media 1 `SetVideoSourceConfiguration` with Rotate ON, Degree 0 and ForcePersistence true. The camera acknowledged the request. Both main and preview video flipped vertically, leaving left and right unchanged and the timestamp readable. This matched the visible result of recorder mode 0.
+
+The singular `GetVideoSourceConfiguration` still returned ON at 90° twice, including after sampling both streams. The recorder continued to show mode 4. Reapplying mode 4 alone left both views upside down. Switching the recorder to mode 0 and then back to 4 restored the upright, horizontally mirrored scene on both streams. Virtual Host was disabled afterward.
+
+The reported angle can disagree with the visible result. Check live frames after writes and recovery. This test does not establish why the readback stayed unchanged or whether the direct setting would survive a reboot.
