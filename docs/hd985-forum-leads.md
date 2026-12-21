@@ -108,3 +108,9 @@ Starting from recorder mode 4 and camera readback ON at 90°, we sent one direct
 The singular `GetVideoSourceConfiguration` still returned ON at 90° twice, including after sampling both streams. The recorder continued to show mode 4. Reapplying mode 4 alone left both views upside down. Switching the recorder to mode 0 and then back to 4 restored the upright, horizontally mirrored scene on both streams. Virtual Host was disabled afterward.
 
 The reported angle can disagree with the visible result. Check live frames after writes and recovery. This test does not establish why the readback stayed unchanged or whether the direct setting would survive a reboot.
+
+### Direct ON with 270 degrees
+
+From the same mode 4 baseline, the camera acknowledged one direct ONVIF Media 1 write with Rotate ON and Degree 270, outside its advertised list. Both streams flipped vertically with left and right unchanged and readable timestamps, matching the direct 0° result. The camera reported ON at 90° both immediately afterward and after sampling the video. The recorder still showed mode 4. An acknowledgement alone cannot establish support for 270°.
+
+Cycling recorder mode 0 back to 4 restored the original upright, mirrored view on both streams. Virtual Host was disabled afterward.
